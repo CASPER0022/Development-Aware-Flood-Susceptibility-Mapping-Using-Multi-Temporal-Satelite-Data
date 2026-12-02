@@ -14,6 +14,9 @@ Phase 1/data/processed/
 Phase 1/data/validation/
 Phase 2/data/raw/
 Phase 2/data/processed/
+Phase 3/data/raw/*
+!Phase 3/data/raw/waterlogging/
+Phase 3/data/processed/
 
 # Logs & OS System Files
 *.log
@@ -25,6 +28,7 @@ Phase 2/data/processed/
 cache/
 Phase 1/cache/
 Phase 2/cache/
+Phase 3/cache/
 
 # Windows reserved artifact cleanup
 Phase 1/nul

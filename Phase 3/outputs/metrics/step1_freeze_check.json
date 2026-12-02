@@ -1,0 +1,130 @@
+{
+  "step": 1,
+  "generated": "2026-12-02 17:21:16",
+  "checks": {
+    "A_strict_auc_2020": {
+      "pass": true,
+      "got": 0.9846,
+      "phase2": 0.9846
+    },
+    "A_strict_auc_2024": {
+      "pass": true,
+      "got": 0.9849,
+      "phase2": 0.9849
+    },
+    "B_hotspot_km2_2025": {
+      "pass": true,
+      "got": 113.2,
+      "phase2": 113.2
+    },
+    "B_hotspot_km2_2030_trend": {
+      "pass": true,
+      "got": 189.6,
+      "phase2": 189.6
+    },
+    "B_hotspot_km2_2030_GHSL": {
+      "pass": true,
+      "got": 122.4,
+      "phase2": 122.4
+    },
+    "B_aoi_km2_with_5pct_more_water_2025": {
+      "pass": true,
+      "got": 279.9,
+      "phase2": 279.9
+    },
+    "B_aoi_km2_with_5pct_more_water_2030_trend": {
+      "pass": true,
+      "got": 433.8,
+      "phase2": 433.8
+    },
+    "B_aoi_km2_with_5pct_more_water_2030_GHSL": {
+      "pass": true,
+      "got": 298.5,
+      "phase2": 298.5
+    },
+    "B_frequent_storm_runoff_change_pct_2025": {
+      "pass": true,
+      "got": 1.365,
+      "phase2": 1.365
+    },
+    "B_frequent_storm_runoff_change_pct_2030_trend": {
+      "pass": true,
+      "got": 2.495,
+      "phase2": 2.495
+    },
+    "B_frequent_storm_runoff_change_pct_2030_GHSL": {
+      "pass": true,
+      "got": 1.588,
+      "phase2": 1.588
+    },
+    "B_monsoon_storm_runoff_change_pct_2025": {
+      "pass": true,
+      "got": 0.159,
+      "phase2": 0.159
+    },
+    "B_monsoon_storm_runoff_change_pct_2030_trend": {
+      "pass": true,
+      "got": 0.271,
+      "phase2": 0.271
+    },
+    "B_monsoon_storm_runoff_change_pct_2030_GHSL": {
+      "pass": true,
+      "got": 0.187,
+      "phase2": 0.187
+    },
+    "C_n_spots": {
+      "pass": true,
+      "got": 15,
+      "phase2": 15
+    },
+    "C_paved_fraction_2025": {
+      "pass": true,
+      "mean_pct": 51.2,
+      "phase2": 51.2,
+      "p_higher": 0.3808,
+      "p_lower": 0.6401
+    },
+    "C_UICA_ratio_2025": {
+      "pass": true,
+      "mean_pct": 56.9,
+      "phase2": 56.9,
+      "p_higher": 0.1947,
+      "p_lower": 0.8204
+    },
+    "C_more_water_2017-2025": {
+      "pass": true,
+      "mean_pct": 48.6,
+      "phase2": 48.6,
+      "p_higher": 0.6394,
+      "p_lower": 0.3606
+    },
+    "C_HAND": {
+      "pass": true,
+      "mean_pct": 27.6,
+      "phase2": 27.6,
+      "p_higher": 0.9949,
+      "p_lower": 0.0062
+    },
+    "C_riverine_susceptibility": {
+      "pass": true,
+      "mean_pct": 45.2,
+      "phase2": 45.2,
+      "p_higher": 0.7378,
+      "p_lower": 0.2807
+    }
+  },
+  "all_pass": true,
+  "runtime_s": 209.7,
+  "phase2_reference": {
+    "git_tag": "phase2-final",
+    "strict_auc_2020_2024": [
+      0.9846,
+      0.9849
+    ],
+    "hotspot_km2": {
+      "2025": 113.2,
+      "2030 trend": 189.6,
+      "2030 GHSL": 122.4
+    }
+  }
+}
