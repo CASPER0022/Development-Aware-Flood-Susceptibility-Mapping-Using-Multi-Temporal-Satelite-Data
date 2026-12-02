@@ -4,6 +4,8 @@
 *Dates are tentative: set Week 0 and the final checkpoint to the official review calendar as soon as it is announced, and shift the weeks with them.*
 
 ## How to use this document
+
+**Status marks:** ✅ done · ◐ partly done · ⏸ on hold · ⬜ not started. Last updated 3 Dec 2026.
 - Work through the numbered steps **in order**, as in Phases 1 and 2. Each step depends on the previous one's output.
 - After each step, message me with what you did, your code and output, and the numbers and plots you got. I will review it honestly: what is correct, what is wrong, what is weak, and what to fix before moving on.
 - Steps marked **[CHECKPOINT]** are hard stops. Do not move past them until the output looks right.
@@ -74,14 +76,16 @@
 
 ## WEEK 0 (Dec 1 – Dec 6): Kickoff
 
-### 1. Freeze Phase 2 and set up Phase 3
-1.1. Write every Phase 2 review / guide comment into `Phase 3/docs/phase2_feedback.md`, with one line on how Phase 3 addresses it. Two open items must be decided **now**:
+### 1. Freeze Phase 2 and set up Phase 3 ✅ (done 2 Dec 2026, except the data requests, which are on hold)
+✅ 1.1. Write every Phase 2 review / guide comment into `Phase 3/docs/phase2_feedback.md`, with one line on how Phase 3 addresses it. Two open items must be decided **now**:
 - accepting the 9.0b accuracy cost (0.011 vs 0.01);
 - the WP1 scope.
 
-1.2. Tag the Phase 2 state (`git tag phase2-final`).
+*Done: both accepted by the guide on 2 Dec 2026 (`docs/phase2_feedback.md`). Phase 2 review not held yet, so there are no review comments so far.*
 
-1.3. Create the folder structure (it mirrors Phase 2):
+✅ 1.2. Tag the Phase 2 state (`git tag phase2-final`).
+
+✅ 1.3. Create the folder structure (it mirrors Phase 2):
 ```
 Phase 3/
   scripts/            one script per step (import Phase 2's common.py; do not copy it)
@@ -91,7 +95,7 @@ Phase 3/
   outputs/maps/  outputs/metrics/  outputs/models/  outputs/presentation/
 ```
 
-1.4. **Send the data requests this week:**
+⏸ 1.4. **Send the data requests this week:**
 - Kochi Corporation (waterlogging complaints, drain maps);
 - KSDMA / Ernakulam DDMA (incident logs);
 - Kerala State Remote Sensing and Environment Centre (paddy / wetland data bank);
@@ -99,35 +103,43 @@ Phase 3/
 
 Keep a log in `docs/data_requests.md` (date sent, contact, status).
 
-**[CHECKPOINT]** Rerun the Phase 2 headline numbers from `Phase 3/scripts/01_freeze_check.py`:
+*On hold: the team cannot send them right now. The requests and email draft are ready in `docs/data_requests.md`; Step 2 used public online sources instead.*
+
+✅ **[CHECKPOINT]** Rerun the Phase 2 headline numbers from `Phase 3/scripts/01_freeze_check.py`:
 - strict AUC 0.985 / 0.985;
 - hotspots 113 / 190 km²;
 - Step 10b percentiles.
 
 If any number changes, something broke.
 
+*Passed: 20/20 numbers identical (`outputs/metrics/step1_freeze_check.json`).*
+
 ---
 
 ## WEEKS 1–2 (Dec 7 – Dec 20): Observed urban flooding (WP1a, WP1b)
 
-### 2. Systematic waterlogging records (WP1a)
-2.1. **Collect** dated waterlogging reports for Kochi / Ernakulam, 2015–2026:
+### 2. Systematic waterlogging records (WP1a) ✅ (done 2 Dec 2026, see `docs/step2_waterlogging_records.md`)
+✅ 2.1. **Collect** dated waterlogging reports for Kochi / Ernakulam, 2015–2026:
 - news archives (The Hindu, New Indian Express, Times of India, Mathrubhumi, Malayala Manorama, Onmanorama);
 - corporation and DDMA records, if they arrive;
 - citizen and social-media reports, only with a date and a place name.
 
 The Phase 2 list (15 spots) is the seed.
 
-2.2. **One table, one row per report:** `date, place, lat, lon, geocode_source, location_accuracy_m, rain_event, source_url, notes`. Geocode with OpenStreetMap Nominatim as in Step 10b. Check every doubtful point by hand and record the OSM feature used.
+*Done from public news: Times of India and New Indian Express sitemaps plus 44 other links, 2,644 articles. Not used: The Hindu (blocks automated access), Malayalam papers, social media; corporation/DDMA records have not arrived (requests on hold).*
 
-2.3. **Quality rules, fixed before analysis:**
+✅ 2.2. **One table, one row per report:** `date, place, lat, lon, geocode_source, location_accuracy_m, rain_event, source_url, notes`. Geocode with OpenStreetMap Nominatim as in Step 10b. Check every doubtful point by hand and record the OSM feature used.
+
+✅ 2.3. **Quality rules, fixed before analysis:**
 - a point needs a date and a place that can be located to ±500 m;
 - one report per place per day (duplicates merged);
 - riverine flooding (e.g. airport, Aluva riverbank) is tagged separately from urban waterlogging.
 
-2.4. **Target:** at least 150 dated points over at least 6 rain events. Also collect **"not waterlogged" information** where it exists (e.g. roads reported open during the same event), because Phase 2 lacked true negatives.
+✅ 2.4. **Target:** at least 150 dated points over at least 6 rain events. Also collect **"not waterlogged" information** where it exists (e.g. roads reported open during the same event), because Phase 2 lacked true negatives.
 
-### 3. Urban flood detection from Sentinel-1 (WP1b)
+*Got 455 precise urban place-days at 90 places, 27 rain events with ≥ 5 points, and 13 "stayed dry" reports.*
+
+### 3. Urban flood detection from Sentinel-1 (WP1b) ⬜ (next)
 3.1. For the dates in Step 2 with a Sentinel-1 pass within 1 day, compute:
 - the **coherence drop** between a pre-event SLC pair and a co-event pair;
 - the **double-bounce increase** (VV backscatter rise in built-up cells).
@@ -136,9 +148,9 @@ The Phase 2 list (15 spots) is the seed.
 - If it works (hit rate clearly above random with a CI), it becomes a second urban label source.
 - If not, report it and rely on Step 2 alone.
 
-**[CHECKPOINT]** Share:
-- the waterlogging table (count, events, map);
-- the urban radar detection result.
+◐ **[CHECKPOINT]** Share:
+- ✅ the waterlogging table (count, events, map);
+- ⬜ the urban radar detection result.
 
 I will check location accuracy, duplicates, and that riverine and urban points are separated. Without at least about 100 usable points, Steps 5–6 will be weak: decide then whether to extend collection by one week.
 
@@ -281,21 +293,21 @@ The report's framing depends on this checkpoint:
 
 ## Quick reference: what "done" looks like by March 28
 
-| # | Deliverable | Must-have in Phase 3 |
-|---|---|---|
-| 1 | Phase 2 frozen and reproduced; data requests sent | Yes |
-| 2 | Waterlogging dataset (≥ 150 dated points, ≥ 6 events, with sources) | Yes |
-| 3 | Urban radar detection tested (works or not, measured) | Yes |
-| 4 | Paddy / wetland loss map and storage-corrected hotspots | Yes |
-| 5 | Enlarged event set + power analysis | Yes |
-| 6 | Waterlogging model; C-urban vs D-urban UICA test | Yes (the main test) |
-| 7 | Development verdict table (all evidence, with CIs) | Yes |
-| 8 | Drainage / hydraulic model for one catchment | Stretch |
-| 9 | Event-conditioned probabilities; counterfactual recommendations | 9.1 yes, 9.2 stretch |
-| 10 | Planner tool, user-tested | Yes |
-| 11 | Full project report with merged references | Yes |
-| 12 | Final deck, notebook, patent decision, hand-over | Yes |
-| 13 | U-Net / spatial deep model | Only if Step 6 has several hundred urban labels |
+| # | Deliverable | Must-have in Phase 3 | Status |
+|---|---|---|---|
+| 1 | Phase 2 frozen and reproduced; data requests sent | Yes | ✅ frozen and reproduced; ⏸ requests on hold |
+| 2 | Waterlogging dataset (≥ 150 dated points, ≥ 6 events, with sources) | Yes | ✅ 455 points, 27 events |
+| 3 | Urban radar detection tested (works or not, measured) | Yes | ⬜ |
+| 4 | Paddy / wetland loss map and storage-corrected hotspots | Yes | ⬜ |
+| 5 | Enlarged event set + power analysis | Yes | ⬜ |
+| 6 | Waterlogging model; C-urban vs D-urban UICA test | Yes (the main test) | ⬜ |
+| 7 | Development verdict table (all evidence, with CIs) | Yes | ⬜ |
+| 8 | Drainage / hydraulic model for one catchment | Stretch | ⬜ |
+| 9 | Event-conditioned probabilities; counterfactual recommendations | 9.1 yes, 9.2 stretch | ⬜ |
+| 10 | Planner tool, user-tested | Yes | ⬜ |
+| 11 | Full project report with merged references | Yes | ⬜ |
+| 12 | Final deck, notebook, patent decision, hand-over | Yes | ⬜ |
+| 13 | U-Net / spatial deep model | Only if Step 6 has several hundred urban labels | ⬜ |
 
 ---
 
