@@ -1,0 +1,139 @@
+{
+ "step": 3,
+ "rules": {
+  "buffer_m": 300,
+  "z_hit": 1.645,
+  "lag_days": 1,
+  "baseline": "Jan-Mar same orbit, >=5"
+ },
+ "scenes_total": 343,
+ "scenes_used": 338,
+ "event_scenes": 26,
+ "reported_place_scenes": 160,
+ "reported_places_seen": 64,
+ "report_days_with_scene": 160,
+ "coherence": "not tested: needs SLC pairs and an Earthdata/HyP3 account",
+ "tests": {
+  "double_bounce_VV": {
+   "same_scene_vs_controls": {
+    "rate_reported": 0.6812,
+    "n_reported": 160,
+    "rate_control": 0.6514,
+    "n_control": 7800,
+    "diff": 0.0298,
+    "ci95": [
+     -0.0786,
+     0.125
+    ],
+    "n_scenes": 26
+   },
+   "same_place_vs_wet_no_report": {
+    "rate_reported": 0.6812,
+    "n_reported": 160,
+    "rate_control": 0.4539,
+    "n_control": 11141,
+    "diff": 0.2273,
+    "ci95": [
+     0.0766,
+     0.3367
+    ],
+    "n_scenes": 181
+   }
+  },
+  "double_bounce_VH": {
+   "same_scene_vs_controls": {
+    "rate_reported": 0.45,
+    "n_reported": 160,
+    "rate_control": 0.5363,
+    "n_control": 7800,
+    "diff": -0.0863,
+    "ci95": [
+     -0.1706,
+     -0.0022
+    ],
+    "n_scenes": 26
+   },
+   "same_place_vs_wet_no_report": {
+    "rate_reported": 0.45,
+    "n_reported": 160,
+    "rate_control": 0.2853,
+    "n_control": 11141,
+    "diff": 0.1647,
+    "ci95": [
+     0.0571,
+     0.2655
+    ],
+    "n_scenes": 181
+   }
+  },
+  "specular_VV_open": {
+   "same_scene_vs_controls": {
+    "rate_reported": 0.0,
+    "n_reported": 160,
+    "rate_control": 0.0005,
+    "n_control": 7800,
+    "diff": -0.0005,
+    "ci95": [
+     -0.0012,
+     0.0
+    ],
+    "n_scenes": 26
+   },
+   "same_place_vs_wet_no_report": {
+    "rate_reported": 0.0,
+    "n_reported": 160,
+    "rate_control": 0.003,
+    "n_control": 11141,
+    "diff": -0.003,
+    "ci95": [
+     -0.0046,
+     -0.0017
+    ],
+    "n_scenes": 181
+   }
+  },
+  "mean_z": {
+   "z_VV_b": {
+    "reported": 3.383,
+    "controls_same_scene": 2.566,
+    "same_place_wet_no_report": 1.812
+   },
+   "z_VH_b": {
+    "reported": 1.66,
+    "controls_same_scene": 1.843,
+    "same_place_wet_no_report": 1.02
+   },
+   "z_VV_o": {
+    "reported": 2.809,
+    "controls_same_scene": 2.821,
+    "same_place_wet_no_report": 1.671
+   }
+  },
+  "by_lag": {
+   "-1": {
+    "n": 31,
+    "hit_db": 0.645,
+    "hit_spec": 0.0
+   },
+   "0": {
+    "n": 90,
+    "hit_db": 0.722,
+    "hit_spec": 0.0
+   },
+   "1": {
+    "n": 39,
+    "hit_db": 0.615,
+    "hit_spec": 0.0
+   }
+  },
+  "exploratory_rank_VV_b": {
+   "mean_percentile": 0.46,
+   "ci95": [
+    0.371,
+    0.546
+   ],
+   "n_scenes": 26
+  }
+ },
+ "verdict": "DOES NOT WORK as a label source: no clear double-bounce rise at reported places"
+}

@@ -5,7 +5,7 @@
 
 ## How to use this document
 
-**Status marks:** ✅ done · ◐ partly done · ⏸ on hold · ⬜ not started. Last updated 3 Dec 2026.
+**Status marks:** ✅ done · ◐ partly done · ⏸ on hold · ⬜ not started. Last updated 7 Dec 2026.
 - Work through the numbered steps **in order**, as in Phases 1 and 2. Each step depends on the previous one's output.
 - After each step, message me with what you did, your code and output, and the numbers and plots you got. I will review it honestly: what is correct, what is wrong, what is weak, and what to fix before moving on.
 - Steps marked **[CHECKPOINT]** are hard stops. Do not move past them until the output looks right.
@@ -139,20 +139,26 @@ The Phase 2 list (15 spots) is the seed.
 
 *Got 455 precise urban place-days at 90 places, 27 rain events with ≥ 5 points, and 13 "stayed dry" reports.*
 
-### 3. Urban flood detection from Sentinel-1 (WP1b) ⬜ (next)
-3.1. For the dates in Step 2 with a Sentinel-1 pass within 1 day, compute:
+### 3. Urban flood detection from Sentinel-1 (WP1b) ✅ (done 7 Dec 2026, see `docs/step3_s1_urban_detection.md`)
+✅ 3.1. For the dates in Step 2 with a Sentinel-1 pass within 1 day, compute:
 - the **coherence drop** between a pre-event SLC pair and a co-event pair;
 - the **double-bounce increase** (VV backscatter rise in built-up cells).
 
-3.2. Validate the detection against the Step 2 points (hit rate, false alarms on dry events).
+*Double bounce tested on all 343 scenes (26 within a day of a report, 160 place-scenes). Coherence not tested: needs SLC pairs and an Earthdata/HyP3 account.*
+
+✅ 3.2. Validate the detection against the Step 2 points (hit rate, false alarms on dry events).
 - If it works (hit rate clearly above random with a CI), it becomes a second urban label source.
 - If not, report it and rely on Step 2 alone.
 
-◐ **[CHECKPOINT]** Share:
+*Result: does not work. Reported places are no brighter than same-scene controls (+3 pp, CI −8 to +13); the whole city brightens on rain days. Step 6 relies on Step 2 alone.*
+
+✅ **[CHECKPOINT]** Share:
 - ✅ the waterlogging table (count, events, map);
-- ⬜ the urban radar detection result.
+- ✅ the urban radar detection result (does not work).
 
 I will check location accuracy, duplicates, and that riverine and urban points are separated. Without at least about 100 usable points, Steps 5–6 will be weak: decide then whether to extend collection by one week.
+
+*Checkpoint result (7 Dec 2026): 455 precise urban points (well above 100), riverine/coastal kept separate, duplicates merged per place-day; radar is not a second label source. No need to extend collection.*
 
 ---
 
@@ -297,7 +303,7 @@ The report's framing depends on this checkpoint:
 |---|---|---|---|
 | 1 | Phase 2 frozen and reproduced; data requests sent | Yes | ✅ frozen and reproduced; ⏸ requests on hold |
 | 2 | Waterlogging dataset (≥ 150 dated points, ≥ 6 events, with sources) | Yes | ✅ 455 points, 27 events |
-| 3 | Urban radar detection tested (works or not, measured) | Yes | ⬜ |
+| 3 | Urban radar detection tested (works or not, measured) | Yes | ✅ tested: does not work |
 | 4 | Paddy / wetland loss map and storage-corrected hotspots | Yes | ⬜ |
 | 5 | Enlarged event set + power analysis | Yes | ⬜ |
 | 6 | Waterlogging model; C-urban vs D-urban UICA test | Yes (the main test) | ⬜ |
